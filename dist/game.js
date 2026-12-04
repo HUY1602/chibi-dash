@@ -42,7 +42,14 @@ try {
 function save(){try{localStorage.setItem("chibi-dash-settings",JSON.stringify({players,duration,backdrop}))}catch{}}
 function setBackdrop(id){
   backdrop=id;
-  document.querySelector(".arena").dataset.backdrop=id;
+  const arena=document.querySelector(".arena");
+  arena.dataset.backdrop=id;
+  const catalog=effectsForBackdrop(id);
+  for(const type of trapTypes){
+    if(catalog[type].art)arena.style.setProperty("--impact-"+type,'url("'+effectArt(type,catalog[type])+'")');
+    else arena.style.removeProperty("--impact-"+type);
+  }
+  renderEffectGuide(catalog);
   $("backdrop").value=id;
   $("sceneName").textContent=backdrops.find(scene=>scene.id===id).name;
   save();
@@ -203,14 +210,15 @@ function start(){
   const plans=makeSprintPlans(order,total);
   const names=players.map(label);
   const displayNames=names.map((name,i)=>names.indexOf(name)===names.lastIndexOf(name)?name:name+" (làn "+(i+1)+")");
-  const comment=createCommentator(displayNames);
+  const catalog=effectsForBackdrop(backdrop);
+  const comment=createCommentator(displayNames,catalog);
   const winnerAt=plans[order[0]].finishAt;
   const gap=plans[order[1]].finishAt-winnerAt;
   const closeFinish=gap<=180;
   let freezeStarted=null,pausedTime=0,photoTaken=false,winnerAnnounced=false;
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
   plans.forEach((plan,i)=>{
-    mountEncounters(lanes[i],plan.events);
+    mountEncounters(lanes[i],plan.events,catalog);
   });
   const begin=performance.now();$("countdown").hidden=false;
   function tick(now){
@@ -227,7 +235,7 @@ function start(){
     $("timer").value=clock(Math.min(total,elapsed));
     const positions=[],effects=[];
     plans.forEach((plan,i)=>{
-      const lane=lanes[i], pos=drawEncounter(lane,plan,elapsed,reduced);
+      const lane=lanes[i], pos=drawEncounter(lane,plan,elapsed,reduced,catalog);
       lane.course.style.setProperty("--pos",(pos*100)+"%");lane.runner.classList.toggle("ahead",pos>.50);
       const effect=lane.runner.dataset.effect;
       positions.push(pos);effects.push(effect);
@@ -254,15 +262,18 @@ function start(){
   }requestAnimationFrame(tick);
 }
 $("go").onclick=start;
-Object.entries(raceEffects).forEach(([type,details])=>{
-  const row=document.createElement("li"), text=document.createElement("div");
-  let art;
-  if(type==="portal"){art=document.createElement("span");art.className="guide-portal space-portal"}
-  else{art=new Image();art.src=effectArt(type);art.alt=""}
-  const name=document.createElement("strong");
-  name.textContent=details.name;
-  text.append(name,document.createTextNode(details.description));row.append(art,text);$("effectGuide").append(row);
-});
+function renderEffectGuide(catalog){
+  $("effectGuide").replaceChildren();
+  Object.entries(catalog).forEach(([type,details])=>{
+    const row=document.createElement("li"), text=document.createElement("div");
+    let art;
+    if(type==="portal"){art=document.createElement("span");art.className="guide-portal space-portal"}
+    else{art=new Image();art.src=effectArt(type,details);art.alt=""}
+    const name=document.createElement("strong");
+    name.textContent=details.name;
+    text.append(name,document.createTextNode(details.description));row.append(art,text);$("effectGuide").append(row);
+  });
+}
 const shareURL=location.href.split("#")[0].split("?")[0];
 $("share").onclick=async()=>{
   if(navigator.share){try{await navigator.share({title:"Chibi Dash · Đường đua kỳ thú",url:shareURL});return}catch(e){if(e.name==="AbortError")return}}

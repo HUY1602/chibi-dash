@@ -9,7 +9,7 @@ Game đua nhân vật chibi trên trình duyệt, dành cho 2–30 người. Nh�
 - 8 nhân vật với hoạt ảnh chạy và bộ chọn có hình.
 - Dán danh sách tên, mỗi dòng một người.
 - Mỗi người gặp 0–4 bẫy, có thể lặp loại, và 0–2 trợ lực.
-- Mìn, đầm lầy, dây leo, đá gây choáng, độc khiến chạy ngược.
+- Mỗi bối cảnh có 5 bẫy thường riêng. Hình ảnh, hiệu ứng và bình luận thay đổi theo bẫy, ví dụ rễ gai trong rừng, sóng bạc đầu ở biển và mặt băng trơn trên núi tuyết.
 - Đá trời rơi và cổng không gian sát đích, mỗi loại có xác suất 40% mỗi lượt.
 - Trợ lực tăng tốc và bật nhảy. Vật phẩm xuất hiện khi nhân vật chạy đến gần.
 - Bình luận theo diễn biến, ảnh về đích cho lượt thắng sát nút.
@@ -36,7 +36,7 @@ Mở [localhost:8000](http://localhost:8000). Game dùng HTML, CSS và JavaScrip
 3. Thêm khối **Shortcode** vào trang, nhập `[chibi_dash]`.
 4. Đăng trang và mở trang để chơi.
 
-Website WordPress cần có quyền tải plugin riêng. Gói ZIP hiện tại là phiên bản **1.12.0**.
+Website WordPress cần có quyền tải plugin riêng. Gói ZIP hiện tại là phiên bản **1.13.0**.
 
 ## Cấu trúc
 

@@ -68,13 +68,7 @@ function racePositionAt(plan,elapsed){
   return position+(elapsed-time)*plan.baseSpeed;
 }
 
-const liveEffectWords={
-  mine:"vừa trúng mìn!", swamp:"đang sa lầy!", vine:"bị dây leo giữ chân!",
-  rock:"vấp đá và bị choáng!", poison:"trúng độc và đang chạy ngược!",
-  speed:"vừa tăng tốc!", jump:"vừa bật nhảy!", boulder:"bị tảng đá đè bẹp ngay sát đích!",
-  portal:"vừa bị cổng không gian đưa về giữa đường đua!"
-};
-function createCommentator(names){
+function createCommentator(names,catalog){
   let lastLeader=-1, lastSpoken=-2000, sprintCalled=false;
   let before=[],effects=[];
   return (positions,currentEffects,elapsed)=>{
@@ -89,11 +83,11 @@ function createCommentator(names){
       line=line || names[leader]+" dẫn đầu khi vào đoạn nước rút!";
     }
     const crushed=currentEffects.findIndex((effect,i)=>(effect==="boulder" || effect==="portal") && effects[i]!==effect);
-    if(crushed!==-1)line=names[crushed]+" "+liveEffectWords[currentEffects[crushed]];
+    if(crushed!==-1)line=names[crushed]+" "+catalog[currentEffects[crushed]].comment;
     if(crushed!==-1 || elapsed-lastSpoken>=1500){
       if(!line){
         const struck=currentEffects.findIndex((effect,i)=>effect && effects[i]!==effect);
-        if(struck!==-1)line=names[struck]+" "+liveEffectWords[currentEffects[struck]];
+        if(struck!==-1)line=names[struck]+" "+catalog[currentEffects[struck]].comment;
       }
       if(line){$("broadcast").textContent=line;lastSpoken=elapsed}
     }

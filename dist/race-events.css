@@ -65,13 +65,13 @@
 }
 [data-effect="mine"] .impact {
   display:block;
-  background-image:url(art/events/burst.webp);
+  background-image:var(--impact-mine,url(art/events/burst.webp));
   animation:mine-burst .48s ease-out both;
 }
 [data-effect="mine"] > img { animation:mine-hop .46s ease-out both }
 [data-effect="swamp"] > img { transform:translateY(5px) scaleY(.84); transform-origin:bottom }
-[data-effect="swamp"] .impact { display:block; height:28%; background-image:url(art/events/swamp.webp); animation:mud-swell .6s ease-in-out infinite alternate }
-[data-effect="vine"] .impact { display:block; height:53%; background-image:url(art/events/vine.webp); transform-origin:bottom; animation:vine-rise .26s ease-out both }
+[data-effect="swamp"] .impact { display:block; height:28%; background-image:var(--impact-swamp,url(art/events/swamp.webp)); animation:mud-swell .6s ease-in-out infinite alternate }
+[data-effect="vine"] .impact { display:block; height:53%; background-image:var(--impact-vine,url(art/events/vine.webp)); transform-origin:bottom; animation:vine-rise .26s ease-out both }
 [data-effect="vine"] > img { transform:rotate(-6deg); transform-origin:bottom }
 [data-effect="rock"] > img { transform-origin:bottom; animation:stumble .6s ease-in-out infinite alternate }
 [data-effect="rock"] .impact { display:block; inset:2px 0 auto; height:auto; text-align:center; color:#ffd222; font:bold 15px system-ui; text-shadow:0 1px 2px #713d04; animation:dizzy .7s ease-in-out infinite alternate }
@@ -100,4 +100,14 @@
 @media(max-width:760px){.course{--actor-size:56px}.track-item{width:25px}}
 @media(prefers-reduced-motion:reduce){
   .runner[data-effect] > img,.runner[data-effect] .impact { animation:none }
+}
+
+.arena:not([data-backdrop="cloud"]) [data-effect="poison"] .impact {
+  background:var(--impact-poison) no-repeat center / contain;
+  opacity:.8;
+}
+.arena:not([data-backdrop="cloud"]) [data-effect="rock"] .impact {
+  inset:0;
+  height:100%;
+  background:var(--impact-rock) no-repeat bottom center / auto 34%;
 }
