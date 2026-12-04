@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#203546">
+  <title>Chibi Dash · Đường đua kỳ thú</title>
+  <link rel="icon" href="art/phap-su-face.webp">
+  <link rel="stylesheet" href="style.css?v=1.3">
+  <link rel="stylesheet" href="race-events.css?v=1.11">
+  <link rel="stylesheet" href="sprint.css?v=1.7">
+  <link rel="stylesheet" href="track-fit.css?v=1.9">
+  <script defer src="race-events.js?v=1.11.1"></script>
+  <script defer src="sprint.js?v=1.11"></script>
+  <script defer src="game.js?v=1.11"></script>
+</head>
+<body>
+<header class="top"><div class="wrap navbar">
+  <div class="brand" aria-label="Chibi Dash"><span class="brandmark" aria-hidden="true"><i></i></span><span>Chibi<span class="dash">Dash</span></span></div>
+  <button id="share" class="share"><span data-icon="share"></span>Chia sẻ</button>
+</div></header>
+<main class="wrap">
+  <section class="arena" aria-label="Đường đua">
+    <div class="scenery">
+      <div class="hero"><p><span class="map-pin" data-icon="pin"></span> Thung lũng mây</p>
+      <h1>Đường đua<br><em>kỳ thú</em></h1></div>
+      <div class="clock"><span data-icon="clock"></span><output id="timer" aria-label="Thời gian đua">00:00.0</output></div>
+    </div>
+    <div class="racefield">
+      <div class="field-head"><span><i class="signal"></i><b id="state" role="status">Chờ xuất phát</b></span><span class="finish-label"><i class="check"></i>Đích</span></div>
+      <div id="commentaryBar" hidden><b>Bình luận</b><span id="broadcast" role="status"></span></div>
+      <div id="lanes"></div>
+      <div id="countdown" hidden></div>
+      <div id="photoOverlay" hidden><figure id="finishPhoto" hidden>
+        <figcaption><strong>Ảnh về đích</strong><span id="photoTime"></span></figcaption>
+        <canvas id="finishCanvas" width="760" height="220" role="img"></canvas>
+      </figure></div>
+    </div>
+  </section>
+  <div class="panels">
+    <section class="panel roster"><div class="sectionhead"><h2><span data-icon="people"></span>Người chơi</h2><span class="capacity" id="capacity"></span></div>
+      <div id="players"></div>
+      <div class="roster-actions">
+        <button class="add" id="add"><span data-icon="plus"></span>Thêm người chơi</button>
+        <button class="add" id="openBulk" aria-haspopup="dialog"><span data-icon="clipboard"></span>Dán danh sách tên</button>
+      </div>
+    </section>
+    <section class="panel setup"><h2><span data-icon="tune"></span>Thiết lập cuộc đua</h2>
+      <fieldset><legend>Thời lượng cuộc đua</legend><div class="durations">
+      <button type="button" data-duration="10" aria-pressed="false">10 giây</button>
+      <button type="button" data-duration="20" aria-pressed="true">20 giây</button>
+      <button type="button" data-duration="30" aria-pressed="false">30 giây</button></div></fieldset>
+      <button id="go" class="primary"><span data-icon="play"></span><span id="goText">Bắt đầu đua</span></button>
+      <details class="effect-guide"><summary>Bẫy và trợ lực</summary><ul id="effectGuide"></ul></details>
+    </section>
+  </div>
+  <details id="results" class="panel"><summary>Lần đua gần nhất</summary>
+    <p id="historyInfo">Chưa có lượt đua nào hoàn tất trên trình duyệt này.</p>
+    <ol id="ranking"></ol>
+    <details id="photoReplay" hidden><summary>Xem lại ảnh về đích</summary></details>
+  </details>
+</main>
+<dialog id="bulkDialog" aria-labelledby="bulkTitle">
+  <h2 id="bulkTitle">Dán danh sách tên</h2>
+  <p id="bulkHint">Danh sách này sẽ thay toàn bộ người chơi trên đường đua.</p>
+  <label for="bulkNames">Mỗi dòng một người</label>
+  <textarea id="bulkNames" rows="7" aria-describedby="bulkHint bulkStatus" placeholder="Minh Anh&#10;Bảo Ngọc&#10;Tuấn Kiệt"></textarea>
+  <p id="bulkStatus" role="status"></p>
+  <div><button id="cancelBulk" type="button">Hủy</button><button id="applyBulk" class="primary" type="button">Đưa vào đường đua</button></div>
+</dialog>
+<dialog id="heroPicker" aria-labelledby="pickerTitle">
+  <header><div><h2 id="pickerTitle">Chọn nhân vật</h2><p id="pickerPlayer"></p></div>
+    <button id="closePicker" type="button" aria-label="Đóng bộ chọn"><span data-icon="remove"></span></button>
+  </header>
+  <div id="heroGrid"></div>
+</dialog>
+<dialog id="sharebox"><h2>Chia sẻ đường đua</h2><label for="address">Liên kết chơi game</label><input id="address" readonly><div><button id="copy" class="primary">Sao chép liên kết</button><button id="closeShare">Đóng</button></div></dialog>
+<div id="notice" role="status"></div>
+</body></html>

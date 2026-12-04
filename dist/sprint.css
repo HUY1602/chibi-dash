@@ -1,0 +1,15 @@
+#commentaryBar{display:flex;align-items:center;gap:12px;min-height:39px;background:#183c49;color:#fff;padding:7px 17px;font-size:.9rem}
+#commentaryBar b{color:#ffdb69;white-space:nowrap}
+#broadcast{overflow-wrap:anywhere}
+#photoOverlay{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:#1737436b;pointer-events:none}
+#finishPhoto{width:min(555px,94%);margin:0;background:#1d3543;color:white;border:3px solid #203749;border-radius:12px;overflow:hidden;box-shadow:0 4px 12px #17293855}
+#finishPhoto figcaption{display:flex;align-items:center;justify-content:space-between;padding:6px 12px;color:#ffdb69}
+#photoTime{font:600 .85rem ui-monospace,monospace;color:#fff}
+#finishCanvas{width:100%;height:auto;display:block}
+#photoReplay{margin-top:14px}
+#photoReplay summary{cursor:pointer;color:#31594e;font-weight:700}
+#photoReplay figure{margin-top:9px}
+#results>summary{cursor:pointer;font-size:1.2rem;font-weight:750}
+#historyInfo{margin:10px 0;color:var(--muted);font-size:.94rem}
+#ranking:empty{display:none}
+@media(max-width:540px){#commentaryBar{gap:7px;font-size:.82rem;padding:6px 10px;min-height:39px}}
