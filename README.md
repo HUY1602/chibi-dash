@@ -15,6 +15,7 @@ Game đua nhân vật chibi trên trình duyệt, dành cho 2–30 người. Nh�
 - Bình luận theo diễn biến, ảnh về đích cho lượt thắng sát nút.
 - Lưu kết quả lượt gần nhất trên trình duyệt.
 - Hiển thị đủ 30 làn trong một khung đua.
+- Chọn giữa Thung lũng mây, Rừng đom đóm, Bờ biển hoàng hôn và Đỉnh núi tuyết. Lưu bối cảnh trên trình duyệt.
 
 Thứ hạng được bốc ngẫu nhiên trước mỗi lượt. Các lộ trình được gán theo thứ hạng đó. Tốc độ chạy thường ổn định, tăng tốc chạy gấp đôi, và khoảng cách bị mất khi gặp bẫy được giữ lại.
 
@@ -35,7 +36,7 @@ Mở [localhost:8000](http://localhost:8000). Game dùng HTML, CSS và JavaScrip
 3. Thêm khối **Shortcode** vào trang, nhập `[chibi_dash]`.
 4. Đăng trang và mở trang để chơi.
 
-Website WordPress cần có quyền tải plugin riêng. Gói ZIP hiện tại là phiên bản **1.11.1**.
+Website WordPress cần có quyền tải plugin riêng. Gói ZIP hiện tại là phiên bản **1.12.0**.
 
 ## Cấu trúc
 

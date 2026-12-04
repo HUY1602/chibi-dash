@@ -1,0 +1,14 @@
+.backdrop-label{display:block;font-size:.9rem;font-weight:650;margin:15px 0 7px}
+#backdrop{width:100%;padding:10px 35px 10px 12px;border:1px solid var(--border);border-radius:8px;background:#f7faf7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m2 2 4 4 4-4' fill='none' stroke='%23395261' stroke-width='2'/%3E%3C/svg%3E") right 12px center/12px no-repeat;appearance:none;font-size:.95rem}
+.arena[data-backdrop="forest"]{--lane-odd:#9cbeb4;--lane-even:#89afa6;--field:#29576a}
+.arena[data-backdrop="coast"]{--lane-odd:#f0d5a0;--lane-even:#e2c38c;--field:#967051}
+.arena[data-backdrop="snow"]{--lane-odd:#dceff5;--lane-even:#c7dfe9;--field:#536f91}
+.arena[data-backdrop] .lane{background-color:var(--lane-odd,#bddf91)}
+.arena[data-backdrop] .lane:nth-child(even){background-color:var(--lane-even,#a8d380)}
+.arena[data-backdrop] .field-head{background-color:var(--field,#538d58)}
+.arena[data-backdrop="forest"] .scenery{background-image:url(art/forest.webp)}
+.arena[data-backdrop="coast"] .scenery{background-image:url(art/coast.webp)}
+.arena[data-backdrop="snow"] .scenery{background-image:url(art/snow.webp)}
+.arena[data-backdrop="forest"] .scenery:before{background:linear-gradient(90deg,#c4edf4bb,transparent 65%)}
+.arena[data-backdrop="coast"] .scenery:before{background:linear-gradient(90deg,#ffe7c9a8,transparent 65%)}
+.arena[data-backdrop="snow"] .scenery:before{background:linear-gradient(90deg,#e8f6ffaa,transparent 65%)}

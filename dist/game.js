@@ -14,6 +14,13 @@ const paths = {
 const icon = name => '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+paths[name]+'</svg>';
 document.querySelectorAll("[data-icon]").forEach(el=>el.innerHTML=icon(el.dataset.icon));
 const maxPlayers = 30;
+const backdrops=[
+  {id:"cloud",name:"Thung lũng mây"},
+  {id:"forest",name:"Rừng đom đóm"},
+  {id:"coast",name:"Bờ biển hoàng hôn"},
+  {id:"snow",name:"Đỉnh núi tuyết"}
+];
+let backdrop="cloud";
 const heroes = [
   {id:"phap-su",name:"Pháp sư"}, {id:"kiem-si",name:"Kiếm sĩ"},
   {id:"kim-dien",name:"Kim Diện"}, {id:"ngoc-lam",name:"Ngọc Lâm"},
@@ -30,8 +37,18 @@ try {
   const data=JSON.parse(localStorage.getItem("chibi-dash-settings"));
   if(data && Array.isArray(data.players) && data.players.length>=2 && data.players.length<=maxPlayers && data.players.every(p=>p && typeof p.name==="string" && p.name.length<=32 && Number.isInteger(p.hero) && p.hero>=0 && p.hero<heroes.length)) players=data.players;
   if(data && [10,20,30].includes(data.duration)) duration=data.duration;
+  if(data && backdrops.some(scene=>scene.id===data.backdrop))backdrop=data.backdrop;
 } catch {}
-function save(){try{localStorage.setItem("chibi-dash-settings",JSON.stringify({players,duration}))}catch{}}
+function save(){try{localStorage.setItem("chibi-dash-settings",JSON.stringify({players,duration,backdrop}))}catch{}}
+function setBackdrop(id){
+  backdrop=id;
+  document.querySelector(".arena").dataset.backdrop=id;
+  $("backdrop").value=id;
+  $("sceneName").textContent=backdrops.find(scene=>scene.id===id).name;
+  save();
+}
+backdrops.forEach(scene=>$("backdrop").add(new Option(scene.name,scene.id)));
+$("backdrop").onchange=()=>setBackdrop($("backdrop").value);
 function label(player,index){return player.name.trim() || "Người chơi "+(index+1)}
 function showNotice(text){$("notice").textContent=text;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("notice").textContent="",2700)}
 function clock(ms){return "00:"+String(Math.floor(ms/1000)).padStart(2,"0")+"."+Math.floor(ms%1000/100)}
@@ -53,6 +70,7 @@ function resetTrack(){
   });$("lanes").replaceChildren(...lanes.map(l=>l.el));
 }
 function lock(locked){
+  $("backdrop").disabled=locked;
   $("openBulk").disabled=locked;
   document.querySelectorAll("#players input,.pick-hero,.durations button").forEach(e=>e.disabled=locked);
   document.querySelectorAll(".remove").forEach(e=>e.disabled=locked || players.length<=2);
@@ -252,7 +270,7 @@ $("share").onclick=async()=>{
 };
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(shareURL);$("sharebox").close();showNotice("Đã sao chép liên kết")}catch{$("address").select();showNotice("Chọn Sao chép để lấy liên kết")}};
 $("closeShare").onclick=()=>$("sharebox").close();
-renderPlayers();setDuration(duration);restoreHistory();
+renderPlayers();setDuration(duration);setBackdrop(backdrop);restoreHistory();
 if(window.parent!==window && document.referrer){
   const parentOrigin=new URL(document.referrer).origin;
   new ResizeObserver(()=>window.parent.postMessage({type:"chibi-dash-resize",height:document.body.offsetHeight+8},parentOrigin)).observe(document.body);

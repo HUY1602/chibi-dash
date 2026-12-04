@@ -113,7 +113,7 @@ function captureFinish(order,plans,names,reduced){
     const y=row*110;
     const position=racePositionAt(plans[i],crossing);
     const x=lineX-(1-position)*3500;
-    ctx.fillStyle=row===0?"#c2df99":"#add18a";ctx.fillRect(0,y,w,108);
+    ctx.fillStyle=getComputedStyle(lanes[i].el).backgroundColor;ctx.fillRect(0,y,w,108);
     for(let col=0;col<2;col++)for(let j=0;j<14;j++){
       ctx.fillStyle=(col+j)%2?"#f6f7df":"#344e45";ctx.fillRect(lineX-5+col*8,y+j*8,8,8);
     }

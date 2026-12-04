@@ -10,9 +10,10 @@
   <link rel="stylesheet" href="race-events.css?v=1.11">
   <link rel="stylesheet" href="sprint.css?v=1.7">
   <link rel="stylesheet" href="track-fit.css?v=1.9">
+  <link rel="stylesheet" href="backdrops.css?v=1.12">
   <script defer src="race-events.js?v=1.11.1"></script>
-  <script defer src="sprint.js?v=1.11"></script>
-  <script defer src="game.js?v=1.11"></script>
+  <script defer src="sprint.js?v=1.12"></script>
+  <script defer src="game.js?v=1.12"></script>
 </head>
 <body>
 <header class="top"><div class="wrap navbar">
@@ -22,7 +23,7 @@
 <main class="wrap">
   <section class="arena" aria-label="Đường đua">
     <div class="scenery">
-      <div class="hero"><p><span class="map-pin" data-icon="pin"></span> Thung lũng mây</p>
+      <div class="hero"><p><span class="map-pin" data-icon="pin"></span><span id="sceneName">Thung lũng mây</span></p>
       <h1>Đường đua<br><em>kỳ thú</em></h1></div>
       <div class="clock"><span data-icon="clock"></span><output id="timer" aria-label="Thời gian đua">00:00.0</output></div>
     </div>
@@ -46,6 +47,8 @@
       </div>
     </section>
     <section class="panel setup"><h2><span data-icon="tune"></span>Thiết lập cuộc đua</h2>
+      <label class="backdrop-label" for="backdrop">Bối cảnh đường đua</label>
+      <select id="backdrop"></select>
       <fieldset><legend>Thời lượng cuộc đua</legend><div class="durations">
       <button type="button" data-duration="10" aria-pressed="false">10 giây</button>
       <button type="button" data-duration="20" aria-pressed="true">20 giây</button>
